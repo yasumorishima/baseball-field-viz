@@ -4,6 +4,26 @@ A Python library for drawing baseball fields and spray charts from [Statcast](ht
 
 Companion to [savant-extras](https://github.com/yasumorishima/savant-extras) — together they provide a seamless MLB analysis pipeline.
 
+## ひと目でわかる（日本語）
+
+**何ができる？** MLB の打球・投球データ（Statcast＝球場のカメラ・レーダーで測った打球の方向や投球の位置）を、**野球場やストライクゾーンの絵の上に**数行のコードで描ける Python のライブラリです。「どこに打っているか」「どこに投げているか」が一目でわかる図を作れます。
+
+**使うとこうなる**（下の図はすべてこのライブラリの関数で描いたものです。データは Baseball Savant の 2025 年レギュラーシーズン）：
+
+![大谷翔平 2025 年の打球がシーズンを通して積み上がるアニメーション](https://raw.githubusercontent.com/yasumorishima/baseball-field-viz/master/docs/images/spray_season_2025.gif)
+
+*大谷翔平の 2025 年の打球を月ごとに積み上げたもの。赤＝本塁打、緑＝単打、灰色＝アウトなど。*
+
+![大谷翔平 2025 年の打球図とヒットの集まる場所](https://raw.githubusercontent.com/yasumorishima/baseball-field-viz/master/docs/images/spray_ohtani_2025.png)
+
+*左：打球 1 本 1 本の行き先（`spraychart`）。右：ヒットが集まる場所の濃淡（`draw_field` の上に seaborn の密度図を重ねたもの）。*
+
+![山本由伸 2025 年の球種別の投球位置](https://raw.githubusercontent.com/yasumorishima/baseball-field-viz/master/docs/images/zone_yamamoto_2025.png)
+
+*山本由伸の球種ごとの投球位置（`pitch_zone_chart`）。四角がストライクゾーン、色が濃いほどよく投げている場所。ストレートはゾーン内、スプリットとカーブはゾーンの低め〜下に集まります。*
+
+図は [`docs/make_readme_figs.py`](docs/make_readme_figs.py) で作り直せます（実行時に Baseball Savant から公開データを取得し、データ自体はリポジトリに保存しません）。
+
 ## Installation
 
 ```bash
