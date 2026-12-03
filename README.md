@@ -155,20 +155,23 @@ fig, ax = plt.subplots(figsize=(6, 6))
 draw_strike_zone(ax, sz_top=3.5, sz_bot=1.5)
 ```
 
-### `pitch_zone_chart(ax, df, color_by="pitch_type", sz_top=None, sz_bot=None, title=None)`
+### `pitch_zone_chart(ax, df, sz_top=None, sz_bot=None, title=None)`
 
-Plot pitch locations with strike zone overlay. Uses `plate_x` / `plate_z` columns (Statcast standard).
-If `sz_top`/`sz_bot` are not provided, the mean of `df["sz_top"]`/`df["sz_bot"]` is used automatically.
+Plot the density of pitch locations (seaborn `kdeplot`) with the strike zone on top. Uses `plate_x` / `plate_z` columns (Statcast standard).
+Pass one subset (e.g. one pitch type); to compare pitch types, call it once per subplot.
+If `sz_top`/`sz_bot` are not provided, the mean of `df["sz_top"]`/`df["sz_bot"]` is used automatically (3.5 / 1.5 ft if those columns are missing).
 
 ```python
 from pybaseball import statcast
 from baseball_field_viz import pitch_zone_chart
 
 df = statcast(start_dt="2025-03-01", end_dt="2025-10-31")
-df_pitcher = df[df["pitcher"] == 592789]  # mlbam_id: Yoshinobu Yamamoto
+df_pitcher = df[(df["pitcher"] == 808967) & (df["game_type"] == "R")]  # mlbam_id: Yoshinobu Yamamoto
 
-fig, ax = plt.subplots(figsize=(6, 6))
-pitch_zone_chart(ax, df_pitcher, color_by="pitch_type", title="Yamamoto 2025 - Pitch Locations")
+pitch_types = df_pitcher["pitch_type"].value_counts().index[:4]
+fig, axs = plt.subplots(1, len(pitch_types), figsize=(5 * len(pitch_types), 5))
+for ax, pt in zip(axs, pitch_types):
+    pitch_zone_chart(ax, df_pitcher[df_pitcher["pitch_type"] == pt], title=f"Yamamoto 2025 - {pt}")
 plt.show()
 ```
 
@@ -180,6 +183,7 @@ The strike zone is automatically sized from per-pitch Hawk-Eye measurements (`sz
 - matplotlib >= 3.5
 - numpy >= 1.21
 - pandas >= 1.3
+- seaborn >= 0.11
 
 ## Related
 
