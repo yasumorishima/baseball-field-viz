@@ -130,12 +130,12 @@ outs = df_t[~df_t["events"].isin(["home_run", "double", "triple", "single"])]
 
 draw_field(axs[0])
 sns.kdeplot(data=hits, x="x", y="y", ax=axs[0], cmap="Reds", fill=True, alpha=0.6)
-axs[0].set_xlim(-350, 350); axs[0].set_ylim(-50, 400)
+axs[0].set_xlim(-350, 350); axs[0].set_ylim(-50, 500)
 axs[0].set_title("Hits Heatmap")
 
 draw_field(axs[1])
 sns.kdeplot(data=outs, x="x", y="y", ax=axs[1], cmap="Blues", fill=True, alpha=0.6)
-axs[1].set_xlim(-350, 350); axs[1].set_ylim(-50, 400)
+axs[1].set_xlim(-350, 350); axs[1].set_ylim(-50, 500)
 axs[1].set_title("Outs Heatmap")
 
 plt.tight_layout()
