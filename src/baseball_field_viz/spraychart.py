@@ -93,7 +93,9 @@ def spraychart(ax, df, color_by="events", title=None):
         ax.scatter(df_t["x"], df_t["y"], alpha=0.7, s=50, zorder=4)
 
     ax.set_xlim(-350, 350)
-    ax.set_ylim(-50, 420)
+    # Savant's hc_y is never below 0, so no batted ball is drawn above 2.5 * 198.27 = 496 ft.
+    # At 420, about one home run in ten was counted in the legend but not visible.
+    ax.set_ylim(-50, 500)
     ax.set_xlabel("X (feet)")
     ax.set_ylabel("Y (feet)")
     if title:

@@ -80,7 +80,7 @@ def fig_spray(bat):
     draw_field(axs[1])
     sns.kdeplot(data=hits, x="x", y="y", ax=axs[1], cmap="Reds", fill=True, alpha=0.6)
     axs[1].set_xlim(-350, 350)
-    axs[1].set_ylim(-50, 420)
+    axs[1].set_ylim(-50, 500)
     axs[1].set_title(f"ヒット {len(hits)} 本が集まる場所（濃いほど多い）", fontsize=14)
     for ax in axs:
         ax.set_xlabel("左右（フィート）")

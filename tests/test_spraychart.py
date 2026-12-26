@@ -60,7 +60,19 @@ def test_spraychart_axis_limits(sample_df):
     fig, ax = plt.subplots()
     spraychart(ax, sample_df)
     assert ax.get_xlim() == (-350, 350)
-    assert ax.get_ylim() == (-50, 420)
+    assert ax.get_ylim() == (-50, 500)
+    plt.close(fig)
+
+
+def test_spraychart_shows_the_longest_home_run():
+    # hc_y = 0 is the top edge of Savant's coordinates; every home run in the legend must be visible
+    df = pd.DataFrame({"hc_x": [125.42, 100.0], "hc_y": [0.0, 25.0], "events": ["home_run"] * 2})
+    fig, ax = plt.subplots()
+    spraychart(ax, df)
+    top = ax.get_ylim()[1]
+    drawn = [y for c in ax.collections for y in c.get_offsets()[:, 1]]
+    assert max(drawn) > 495
+    assert max(drawn) < top
     plt.close(fig)
 
 
